@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catena Labs — AI and blockchain engineering</title>
+<meta name="description" content="Catena Labs is a specialist software engineering firm focused on AI and blockchain systems.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ink: #0e0e0e;
+    --paper: #f6f4ef;
+    --muted: #6a6a66;
+    --rule: #d9d5cb;
+    --accent: #8a3a1e;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Fraunces', Georgia, serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* Header */
+  header {
+    padding: 40px 0 28px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .wordmark {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .wordmark .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: inline-block;
+  }
+
+  .meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-top: 6px;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 88px 0 72px;
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(38px, 6vw, 58px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    font-variation-settings: "opsz" 144;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+
+  .hero p.lede {
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--muted);
+    max-width: 560px;
+  }
+
+  /* Section */
+  section {
+    padding: 48px 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  section h2 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+
+  section p {
+    margin-bottom: 16px;
+  }
+
+  section p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Capabilities */
+  .caps {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .cap {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px dashed var(--rule);
+    align-items: baseline;
+  }
+
+  .cap:last-child { border-bottom: none; }
+
+  .cap-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    padding-top: 4px;
+  }
+
+  .cap h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+  }
+
+  .cap p {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  /* Contact */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+
+  @media (max-width: 540px) {
+    .contact-grid { grid-template-columns: 1fr; gap: 16px; }
+  }
+
+  .contact-item .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .contact-item a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 1px;
+  }
+
+  .contact-item a:hover {
+    color: var(--accent);
+  }
+
+  /* Footer */
+  footer {
+    margin-top: auto;
+    padding: 40px 0 48px;
+    border-top: 1px solid var(--rule);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    line-height: 1.8;
+  }
+
+  footer .row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* Subtle entrance */
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  header, .hero, section, footer {
+    animation: fade-up 0.6s ease-out backwards;
+  }
+
+  .hero { animation-delay: 0.1s; }
+  section:nth-of-type(1) { animation-delay: 0.2s; }
+  section:nth-of-type(2) { animation-delay: 0.3s; }
+  section:nth-of-type(3) { animation-delay: 0.4s; }
+  footer { animation-delay: 0.5s; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="wordmark">
+      <span class="dot"></span>
+      Catena Labs
+    </div>
+    <div class="meta">Software engineering · Est. 2024 · London</div>
+  </header>
+
+  <div class="hero">
+    <h1>AI and blockchain engineering for teams building <em>production systems</em>.</h1>
+    <p class="lede">
+      Catena Labs is a specialist software engineering firm. We partner with crypto protocols, fintech teams, and technology companies to design, implement, and deliver production-grade software.
+    </p>
+  </div>
+
+  <section>
+    <h2>Practice</h2>
+    <p>
+      Our work spans protocol design, Ethereum smart contract development, TypeScript SDKs, cloud infrastructure on AWS, CI/CD, transparency and analytics systems, and AI/ML integration.
+    </p>
+    <p>
+      We engage as a technical partner through end-to-end delivery — typically on a milestone basis — and work with clients from pre-launch through mainnet and scale.
+    </p>
+  </section>
+
+  <section>
+    <h2>Capabilities</h2>
+    <div class="caps">
+
+      <div class="cap">
+        <div class="cap-num">01</div>
+        <div>
+          <h3>Protocol &amp; smart contract development</h3>
+          <p>Architecture, Solidity implementation, automated testing, audit remediation, and mainnet deployment.</p>
+        </div>
+      </div>
+
+      <div class="cap">
+        <div class="cap-num">02</div>
+        <div>
+          <h3>SDKs &amp; APIs</h3>
+          <p>TypeScript SDKs, REST and RPC APIs, and integrations for on-chain and off-chain workflows.</p>
+        </div>
+      </div>
+
+      <div class="cap">
+        <div class="cap-num">03</div>
+        <div>
+          <h3>Cloud infrastructure &amp; DevOps</h3>
+          <p>AWS environments, CI/CD pipelines, container services, and secure key management for production systems.</p>
+        </div>
+      </div>
+
+      <div class="cap">
+        <div class="cap-num">04</div>
+        <div>
+          <h3>AI integration</h3>
+          <p>Applied AI and ML features embedded in production software, from data pipelines to inference and evaluation.</p>
+        </div>
+      </div>
+
+      <div class="cap">
+        <div class="cap-num">05</div>
+        <div>
+          <h3>Transparency &amp; analytics</h3>
+          <p>Dashboards, datasets, and public-facing reporting surfaces for protocols and data-heavy products.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <div class="label">General enquiries</div>
+        <a href="mailto:catena.labs@gmail.com">catena.labs@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <div class="label">Registered office</div>
+        71–75 Shelton Street<br>
+        Covent Garden, London<br>
+        WC2H 9JQ, United Kingdom
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="row">
+      <span>© 2026 Catena Labs Ltd. Registered in England &amp; Wales.</span>
+      <span>v1.0</span>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>
